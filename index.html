@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt 工具箱</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>AI Prompt 工具箱</h1>
+    <p>收集好用的提示词模板，一键复制，粘贴给 DeepSeek、Grok 或任何 AI 就能用。</p>
+    <input id="search" type="search" placeholder="搜索模板，比如：写作、代码、学习…" />
+    <nav id="filters" aria-label="分类筛选"></nav>
+  </header>
+
+  <main>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>没有找到匹配的模板，换个关键词试试。</p>
+
+    <section class="add">
+      <h2>添加我的模板</h2>
+      <form id="add-form">
+        <input name="title" required placeholder="模板名称" />
+        <input name="category" required placeholder="分类，比如：工作" />
+        <textarea name="content" required rows="4" placeholder="提示词内容，可以用 {主题} 这样的占位符"></textarea>
+        <button type="submit">保存模板</button>
+      </form>
+      <p class="hint">你添加的模板保存在浏览器本地，不会上传到任何服务器。</p>
+    </section>
+  </main>
+
+  <footer>由 li 与 Muse 一起制作 · 开源在 GitHub</footer>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
